@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cahangirdən sənə 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffb6c1, #8a2be2, #4b0082);
+    background-size: 300% 300%;
+    animation: bgmove 8s ease infinite;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Dancing Script', cursive;
+    overflow: hidden;
+    text-align: center;
+    cursor: url('https://cdn-icons-png.flaticon.com/512/765/765514.png'), auto;
+  }
+
+  @keyframes bgmove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px #ff00ff, 0 0 20px #00ffff;
+    animation: glow 2s infinite alternate;
+    margin: 0 20px;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 15px #ff00ff, 0 0 25px #00ffff; }
+    to { text-shadow: 0 0 25px #ff66ff, 0 0 35px #33ffff; }
+  }
+
+  button {
+    background: transparent;
+    border: 2px solid #00ffff;
+    color: #00ffff;
+    font-size: 1.3rem;
+    padding: 10px 25px;
+    margin: 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Dancing Script', cursive;
+  }
+
+  button:hover {
+    background: #00ffff;
+    color: #111;
+    box-shadow: 0 0 15px #00ffff;
+  }
+
+  #buttons {
+    margin-top: 25px;
+  }
+
+  a {
+    color: #ff66ff;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .heart {
+    font-size: 70px;
+    color: #ff007f;
+    text-shadow: 0 0 15px #ff007f, 0 0 30px #ff00ff;
+    animation: pulse 1.5s infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(1.2); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<h1 id="question">Cahangirin səndən xoşu gəlir səncə?</h1>
+<div id="buttons">
+  <button id="yesBtn" onclick="yesAnswer()">Hə</button>
+  <button id="noBtn" onclick="noAnswer()">Yox</button>
+</div>
+
+<audio autoplay loop>
+  <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/ccCommunity/Kevin_MacLeod/Carefree/Kevin_MacLeod_-_Carefree.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let step = 1;
+const question = document.getElementById('question');
+const buttons = document.getElementById('buttons');
+
+function yesAnswer() {
+  if (step === 1) {
+    question.textContent = "Bu bazar günü Cahangirlə birlikdə kofe içməyə razısan?";
+    buttons.innerHTML = `
+      <button id="yesCoffee" onclick="coffeeYes()">Hə</button>
+      <button id="noCoffee" onmouseover="moveNoButton()">Yox</button>
+    `;
+    step = 2;
+  }
+}
+
+function noAnswer() {
+  if (step === 1) {
+    question.textContent = "Əminsən?";
+    buttons.innerHTML = `
+      <button onclick="sureYes()">Hə</button>
+      <button onclick="sureNo()">Yox</button>
+    `;
+  }
+}
+
+function sureYes() {
+  question.innerHTML = `Bir gün əmin olacaqsan 🌙<br><a href="https://www.youtube.com/watch?v=3JWTaaS7LdU" target="_blank">🎵 Bu mahnını dinlə</a>`;
+  buttons.innerHTML = "";
+}
+
+function sureNo() {
+  question.innerHTML = `Bunu Cahangirlə danışaraq zamanla aydınlaşdıra bilərsiniz 💬<br><span class="heart">💖</span>`;
+  buttons.innerHTML = "";
+}
+
+function coffeeYes() {
+  question.innerHTML = "Bu dəvəti qəbul etdiyiniz üçün təşəkkür edirəm ☕<br>Bazar gününü səbirsizliklə gözləyəcəm 💖";
+  buttons.innerHTML = "";
+}
+
+function moveNoButton() {
+  const noBtn = document.getElementById('noCoffee');
+  const x = Math.random() * (window.innerWidth - 200);
+  const y = Math.random() * (window.innerHeight - 200);
+  noBtn.style.position = 'absolute';
+  noBtn.style.left = `${x}px`;
+  noBtn.style.top = `${y}px`;
+}
+</script>
+</body>
+</html>
